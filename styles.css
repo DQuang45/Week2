@@ -1,0 +1,46 @@
+#header{
+    background-color: #54b5ff;
+    padding: 20px;
+    text-align: left;
+    color: white;
+}
+#header nav ul {
+    text-decoration: none;
+    list-style-type: none;
+    margin-right: 18px;
+    padding: 10px ;
+    text-align: left;
+}
+#header nav ul a {
+    color: white;
+    text-decoration: none;
+    margin-right: 15px;
+    font-size: 18px;
+}
+.student_name{
+    font-size: 20px;
+    color: #202cd4;
+}
+#Html {
+    font-weight: bold;
+    background: #ef8d2b;
+    opacity: 0.8;
+    padding: 5px;
+    color: red;
+}
+#ty {
+    font-weight: bold;
+    opacity: 0.8;
+    padding: 5px;
+    color: red;
+}
+#heding {
+    padding-top: 50px;
+}
+table{
+    border: 1px solid black;
+    border-collapse: collapse;
+    padding: 10px;
+    color: rgb(0, 0, 0);
+    background-color: #202cd4;
+}
