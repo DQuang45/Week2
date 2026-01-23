@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator area</title>
+    <style>
+        /* Reset nhẹ */
+        * {
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* Body căn giữa */
+        body {
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Header = khung nhập liệu */
+        header {
+            background-color: #ffffff;
+            width: 400px;
+            padding: 20px;
+            margin-top: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        /* Title */
+        header h1 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        /* Mô tả */
+        #text {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* Input */
+        input[type="text"] {
+            width: 90%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #4a90e2;
+        }
+
+        /* Kết quả */
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        /* Section nút */
+        section {
+            margin-top: 20px;
+            width: 420px;
+        }
+
+        /* Button container */
+        section div {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        /* Button */
+        button {
+            padding: 10px;
+            font-size: 14px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4a90e2;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #357abd;
+        }
+
+        /* Reset button nổi bật khác */
+        button:last-child {
+            background-color: #e74c3c;
+        }
+
+        button:last-child:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Calculator Area</h1>
+        <p id="text"></p>
+        <input type="text" id="heightInput" placeholder="Enter height"><br>
+
+        <input type="text" id="widthInput" placeholder="Enter width"><br>
+        <p id="result"></p>
+    </header>
+    <section>
+        <div>
+            <button onclick="calculate()">Calculate Area</button>
+            <button onclick="calcperimeter()">Perimeter</button>
+            <button onclick="calcaverage()">Average</button>
+            <button onclick="calculateBMI()">BMI</button>
+            <button onclick="calctotalminu()">Total Minutes</button>
+            <button onclick="findmaxvalue()">Find Max Value</button>
+            <button onclick="ResetInputs()">Reset</button>
+        </div>
+    </section>
+
+    <script>
+        let textElement = document.getElementById("text");
+        let textContent = "enter height and width to calculate area";
+        textElement.textContent = textContent;
+        function calculate() {
+            let height = parseFloat(document.getElementById("heightInput").value);
+            let width = parseFloat(document.getElementById("widthInput").value);
+            let area = calculateArea(height, width);
+            document.getElementById("result").textContent = "The area of the rectangle by" + height + " and " + width + " is: " + area;
+        }
+        function calcperimeter() {
+            let height = parseFloat(document.getElementById("heightInput").value);
+            let width = parseFloat(document.getElementById("widthInput").value);
+            let perimeter = 2 * (height + width);
+            document.getElementById("result").textContent = "The perimeter of the rectangle with height " + height + " and width " + width + " is: " + perimeter;
+        }
+        function calcaverage() {
+            let height = parseFloat(document.getElementById("heightInput").value);
+            let width = parseFloat(document.getElementById("widthInput").value);
+            let average = (height + width) / 2;
+            document.getElementById("result").textContent = "The average of height " + height + " and width " + width + " is: " + average;
+        }
+        function calculateBMI() {
+            let height = parseFloat(document.getElementById("heightInput").value);
+            let weight = parseFloat(document.getElementById("widthInput").value);
+            let bmi = weight / ((height / 100) * (height / 100));
+            document.getElementById("result").textContent = "The BMI for height " + height + " cm and weight " + weight + " kg is: " + bmi.toFixed(2);
+        }
+        function calctotalminu() {
+            let height = parseFloat(document.getElementById("heightInput").value);
+            let weight = parseFloat(document.getElementById("widthInput").value);
+            let totalMinutes = (height * 60) + weight;
+            document.getElementById("result").textContent = "The total minutes for " + height + " hours and " + weight + " minutes is: " + totalMinutes + " minutes";
+        }
+        function findmaxvalue() {
+            let height = parseFloat(document.getElementById("heightInput").value);
+            let width = parseFloat(document.getElementById("widthInput").value);
+            let maxValue = Math.max(height, width);
+            document.getElementById("result").textContent = "The maximum value between " + height + " and " + width + " is: " + maxValue;
+        }
+        function ResetInputs() {
+            document.getElementById("heightInput").value = "";
+            document.getElementById("widthInput").value = "";
+            document.getElementById("result").textContent = "";
+        }
+        function calculateArea(height, width) {
+            return height * width;
+        }
+
+    </script>
+
+</body>
+
+</html>
